@@ -1,18 +1,10 @@
 /* Gorkem Yagci, personal site. One sheet, ruled like a record.
-   Fonts are self-hosted (SIL OFL 1.1, see assets/fonts/OFL-*.txt). */
+   Fonts are self-hosted (SIL OFL 1.1, see assets/fonts/OFL-HostGrotesk.txt). */
 
 @font-face {
   font-family: "Host Grotesk";
   src: url("fonts/HostGrotesk-Variable.woff2") format("woff2");
   font-weight: 300 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2");
-  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -23,15 +15,14 @@
   --band: #f5f5f4;
   --ink: #0b0b0c;
   --ink-muted: #5c5c5c;
+  --ink-soft: #3a3a3b;
   --line: #e4e4e2;
   --line-strong: #cfcfcc;
   --imza: #2438e8;
 
   --sans: "Host Grotesk", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --gutter: clamp(20px, 5vw, 72px);
-  --label: 200px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -72,19 +63,18 @@ body {
   flex: 1;
 }
 
-/* Links: ink text on a quiet rule; the rule darkens on hover. Imza blue
-   only marks keyboard focus. */
+/* Links follow privent.ai: imza text, underlined so colour is not the
+   only cue; the underline thickens on hover. */
 a {
-  color: inherit;
+  color: var(--imza);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 0.28em;
-  transition: text-decoration-color 160ms ease;
+  text-underline-offset: 0.24em;
+  transition: text-decoration-thickness 160ms ease;
 }
 
 a:hover {
-  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 a:focus-visible {
@@ -93,151 +83,98 @@ a:focus-visible {
   border-radius: 1px;
 }
 
-.mono {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 400;
+/* Small text: Host Grotesk at 500, so it holds up next to the body. */
+.small {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.5;
-  letter-spacing: 0.01em;
-  color: var(--ink-muted);
+  letter-spacing: 0;
+  color: var(--ink-soft);
 }
 
 .muted {
   color: var(--ink-muted);
 }
 
-/* Top bar */
+/* Home: one short card, centred on the page. */
 
-.bar {
+.card {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding-top: clamp(56px, 16vh, 160px);
+}
+
+.intro {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  min-height: 72px;
+  gap: 20px;
 }
 
-.bar a {
-  text-decoration: none;
-}
-
-.bar a:hover {
-  color: var(--ink);
-}
-
-/* Hero: the name as a poster on the left, the portrait on the right,
-   both standing on the same rule. */
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 340px);
-  align-items: end;
-  gap: clamp(24px, 4vw, 64px);
-  padding-top: clamp(48px, 10vh, 120px);
-}
-
-.role {
-  margin: 0 0 clamp(16px, 2.4vw, 28px);
-}
-
-.role a {
-  color: var(--ink-muted);
+.avatar {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--band);
+  object-fit: cover;
 }
 
 .name {
-  margin: 0 0 0 -0.05em;
-  font-weight: 300;
-  font-size: clamp(4rem, 13.5vw, 12rem);
-  line-height: 0.86;
-  letter-spacing: -0.05em;
-}
-
-.name span {
-  display: block;
-}
-
-.portrait {
   margin: 0;
-  border: 1px solid var(--line);
-  background: var(--band);
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
+  font-weight: 300;
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
-.portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1);
+.role {
+  margin: 6px 0 0;
 }
+
+
 
 .rule {
   height: 1px;
-  margin: clamp(28px, 4vw, 48px) 0 0;
+  margin: 32px 0 28px;
   background: var(--ink);
   border: 0;
   transform-origin: left center;
 }
 
-/* Statement */
-
-.statement {
-  display: grid;
-  grid-template-columns: var(--label) minmax(0, 1fr);
-  gap: 0 32px;
-  padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 88px);
-}
-
-.statement > * {
-  grid-column: 2;
-  max-width: 34ch;
-  margin: 0;
-}
-
 .lead {
-  font-size: clamp(24px, 2.6vw, 34px);
-  font-weight: 300;
-  line-height: 1.32;
-  letter-spacing: -0.02em;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   text-wrap: pretty;
 }
 
-.statement .muted {
-  max-width: 44ch;
-  margin-top: 1.4em;
-  font-size: 17px;
-}
-
-/* Blocks: label column on the left, entries on the right. */
-
-.block {
-  display: grid;
-  grid-template-columns: var(--label) minmax(0, 1fr);
-  gap: 0 32px;
-  border-top: 1px solid var(--line);
-  padding: 20px 0 clamp(36px, 5vw, 56px);
-}
-
-.block > h2 {
-  margin: 0;
-  padding-top: 0.25em;
+.lead + .muted {
+  margin: 14px 0 0;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 32px;
-  margin: 0;
-  padding: 0;
+  gap: 4px 28px;
+  margin: 32px 0 0;
+  padding: 14px 0;
   list-style: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .links a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
+  min-height: 28px;
 }
+
+
 
 .arrow {
   width: 0.62em;
@@ -250,46 +187,35 @@ a:hover .arrow {
   transform: translate(1px, -1px);
 }
 
-/* Contact: the page ends on the address. */
-
-.contact {
-  border-top: 1px solid var(--ink);
-  padding: 20px 0 0;
-  margin-top: clamp(24px, 4vw, 48px);
-}
-
-.contact h2 {
-  margin: 0 0 clamp(16px, 3vw, 36px);
-}
-
-.email {
-  display: inline-block;
-  font-weight: 300;
-  font-size: clamp(2.25rem, 7.4vw, 6.5rem);
-  line-height: 1;
-  letter-spacing: -0.045em;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.16em;
-  overflow-wrap: anywhere;
-}
-
 /* Footer */
 
 .foot {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
-  margin-top: clamp(64px, 10vw, 120px);
+  max-width: 600px;
+  width: 100%;
+  margin: clamp(56px, 10vh, 96px) auto 0;
 }
 
 .foot p {
   margin: 0;
 }
 
+.foot a {
+  text-decoration: none;
+}
+
+.foot a:hover {
+  text-decoration: underline;
+}
+
 /* Inner pages (privacy, 404) */
 
 .doc {
-  max-width: 40rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
   padding-top: clamp(32px, 6vw, 64px);
 }
 
@@ -328,44 +254,24 @@ a:hover .arrow {
    keyframes only describe where each layer comes from. */
 
 @media (prefers-reduced-motion: no-preference) {
-  .role,
-  .name span {
-    animation: rise 640ms var(--ease-out) backwards;
-  }
-
-  .name span:first-child {
-    animation-delay: 60ms;
-  }
-
-  .name span:last-child {
-    animation-delay: 120ms;
-  }
-
-  .portrait img {
-    animation: develop 1100ms var(--ease-out) 160ms backwards;
+  .intro {
+    animation: rise 600ms var(--ease-out) backwards;
   }
 
   .rule {
-    animation: draw 900ms var(--ease-out) 240ms backwards;
+    animation: draw 800ms var(--ease-out) 120ms backwards;
   }
 
-  .statement,
-  .block,
-  .contact {
-    animation: fade 600ms var(--ease-out) 520ms backwards;
+  .lead,
+  .lead + .muted,
+  .links {
+    animation: fade 600ms var(--ease-out) 320ms backwards;
   }
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(12px);
-    }
-  }
-
-  @keyframes develop {
-    from {
-      clip-path: inset(100% 0 0 0);
-      transform: scale(1.04);
+      transform: translateY(8px);
     }
   }
 
@@ -382,48 +288,17 @@ a:hover .arrow {
   }
 }
 
-@media (max-width: 860px) {
-  :root {
-    --label: 140px;
-  }
-}
-
 @media (max-width: 640px) {
   body {
     font-size: 16px;
   }
 
-  .bar {
-    min-height: 60px;
-    justify-content: flex-end;
+  .avatar {
+    width: 60px;
+    height: 60px;
   }
 
-  .bar span {
-    display: none;
-  }
-
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 24px;
-  }
-
-  .portrait {
-    order: -1;
-    width: 56%;
-  }
-
-  .statement,
-  .block {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .statement > * {
-    grid-column: 1;
-  }
-
-  .foot {
-    flex-direction: column;
-    gap: 4px;
+  .lead {
+    font-size: 18px;
   }
 }
