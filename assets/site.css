@@ -118,21 +118,20 @@ a:focus-visible {
 
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 176px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  align-items: start;
   gap: 56px;
 }
 
-/* Portrait as on privent.ai About: 4:5, square corners, a 1px frame. */
-.portrait {
-  display: block;
-  width: 176px;
-  height: auto;
-  aspect-ratio: 4 / 5;
+/* Round portrait, its top on the name's cap line. */
+.avatar {
+  width: 168px;
+  height: 168px;
+  margin-top: 6px;
+  border-radius: 50%;
   background: var(--band);
   object-fit: cover;
-  outline: 1px solid var(--line);
-  outline-offset: -1px;
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .name {
@@ -319,9 +318,11 @@ a:hover .arrow {
     gap: 28px;
   }
 
-  .portrait {
+  .avatar {
     order: -1;
-    width: 128px;
+    width: 112px;
+    height: 112px;
+    margin-top: 0;
   }
 
   .lead {
