@@ -162,10 +162,6 @@ a:focus-visible {
   text-wrap: pretty;
 }
 
-.lead + .muted {
-  margin: 14px 0 0;
-}
-
 /* Link cells along the card's foot, divided by hairlines. */
 .cells {
   display: grid;
@@ -306,7 +302,6 @@ a:hover .arrow {
   }
 
   .lead,
-  .lead + .muted,
   .cells {
     animation: fade 600ms var(--ease-out) 360ms backwards;
   }
