@@ -97,16 +97,12 @@ a:focus-visible {
   color: var(--ink-muted);
 }
 
-/* Home: one paper card on band, centred in the window, like a record
-   on privent.ai: square, hairlines, no shadow. */
-
-.home {
-  background: var(--band);
-}
+/* Home: name and paragraph on the left, a round portrait on the right,
+   one row of links under a hairline. White page, no card. */
 
 .home .sheet {
   justify-content: center;
-  padding-top: 40px;
+  padding-top: 48px;
   padding-bottom: 40px;
 }
 
@@ -114,28 +110,22 @@ a:focus-visible {
   flex: none;
 }
 
-.card {
+.page {
   width: 100%;
-  max-width: 640px;
+  max-width: 760px;
   margin: 0 auto;
-  background: var(--paper);
-  border: 1px solid var(--line);
 }
 
-.card-body {
-  padding: 44px 48px 40px;
-}
-
-.intro {
-  display: flex;
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
   align-items: center;
-  gap: 20px;
+  gap: 56px;
 }
 
 .avatar {
-  flex: none;
-  width: 68px;
-  height: 68px;
+  width: 168px;
+  height: 168px;
   border-radius: 50%;
   background: var(--band);
   object-fit: cover;
@@ -145,64 +135,56 @@ a:focus-visible {
 .name {
   margin: 0;
   font-weight: 300;
-  font-size: clamp(1.875rem, 4vw, 2.375rem);
+  font-size: clamp(2.125rem, 4.4vw, 2.75rem);
   line-height: 1.05;
   letter-spacing: -0.035em;
 }
 
 .role {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
 }
 
 .lead {
-  margin: 32px 0 0;
+  margin: 28px 0 0;
+  max-width: 34em;
   font-size: 19px;
   line-height: 1.5;
   letter-spacing: -0.01em;
   text-wrap: pretty;
 }
 
-/* Link cells along the card's foot, divided by hairlines. */
-.cells {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  margin: 0;
-  padding: 0;
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin: 48px 0 0;
+  padding: 16px 0;
   list-style: none;
   border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
-.cells li + li {
-  border-left: 1px solid var(--line);
-}
-
-.cells a {
-  display: flex;
+.links a {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 60px;
-  padding: 0 20px;
+  gap: 6px;
+  min-height: 32px;
   color: var(--ink);
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
-  transition: background-color 160ms ease;
 }
 
-.cells a:hover {
-  background: var(--band);
+.links a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
 
-.cells a:focus-visible {
-  outline-offset: -2px;
-}
-
-.cells .arrow {
+.links .arrow {
   color: var(--ink-muted);
 }
 
-.cells a:hover .arrow {
+.links a:hover .arrow {
   color: var(--imza);
 }
 
@@ -229,7 +211,7 @@ a:hover .arrow {
 }
 
 .home .foot {
-  max-width: 640px;
+  max-width: 760px;
   margin-top: 16px;
 }
 
@@ -297,12 +279,11 @@ a:hover .arrow {
    keyframes only describe where each layer comes from. */
 
 @media (prefers-reduced-motion: no-preference) {
-  .card {
+  .top {
     animation: rise 640ms var(--ease-out) backwards;
   }
 
-  .lead,
-  .cells {
+  .links {
     animation: fade 600ms var(--ease-out) 360ms backwards;
   }
 
@@ -326,49 +307,28 @@ a:hover .arrow {
   }
 
   .home .sheet {
-    padding: 16px 12px;
+    justify-content: flex-start;
+    padding-top: 40px;
   }
 
-  .card-body {
-    padding: 32px 24px 28px;
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
 
   .avatar {
-    width: 58px;
-    height: 58px;
-  }
-
-  .intro {
-    gap: 16px;
+    order: -1;
+    width: 112px;
+    height: 112px;
   }
 
   .lead {
+    margin-top: 20px;
     font-size: 18px;
   }
 
-  .cells {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .cells li:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .cells li + li {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .cells li:nth-child(n + 3) {
-    border-left: 1px solid var(--line);
-  }
-
-  .cells a {
-    min-height: 52px;
-    padding: 0 16px;
-  }
-
-  .home .foot {
-    padding: 0 4px;
+  .links {
+    margin-top: 36px;
+    gap: 4px 24px;
   }
 }
