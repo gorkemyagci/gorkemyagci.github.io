@@ -154,28 +154,8 @@ a:focus-visible {
   margin: 6px 0 0;
 }
 
-/* The trace: a hairline that starts at a small imza square, as the
-   record trace does on privent.ai. */
-.trace {
-  position: relative;
-  height: 1px;
-  margin: 32px 0 28px;
-  background: var(--line-strong);
-  transform-origin: left center;
-}
-
-.trace::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: -3px;
-  width: 7px;
-  height: 7px;
-  background: var(--imza);
-}
-
 .lead {
-  margin: 0;
+  margin: 32px 0 0;
   font-size: 19px;
   line-height: 1.5;
   letter-spacing: -0.01em;
@@ -325,10 +305,6 @@ a:hover .arrow {
     animation: rise 640ms var(--ease-out) backwards;
   }
 
-  .trace {
-    animation: draw 900ms var(--ease-out) 220ms backwards;
-  }
-
   .lead,
   .lead + .muted,
   .cells {
@@ -339,12 +315,6 @@ a:hover .arrow {
     from {
       opacity: 0;
       transform: translateY(8px);
-    }
-  }
-
-  @keyframes draw {
-    from {
-      transform: scaleX(0);
     }
   }
 
